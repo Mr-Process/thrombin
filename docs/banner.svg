@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="thrombin — Read LEB128, list wasm sections, gate the budget.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c0509"/>
+      <stop offset="1" stop-color="#34090f"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="220" fill="url(#bg)"/>
+    <g fill="none" stroke="#f43f5e" opacity=".3" stroke-width="3"><path d="M760 0 h60 v18 h-60 z"/><path d="M794 14 h60 v18 h-60 z"/><path d="M828 28 h60 v18 h-60 z"/><path d="M862 42 h60 v18 h-60 z"/><path d="M896 56 h60 v18 h-60 z"/><path d="M930 70 h60 v18 h-60 z"/><path d="M964 84 h60 v18 h-60 z"/><path d="M998 98 h60 v18 h-60 z"/><path d="M1032 112 h60 v18 h-60 z"/><path d="M1066 126 h60 v18 h-60 z"/><path d="M1100 140 h60 v18 h-60 z"/><path d="M1134 154 h60 v18 h-60 z"/><path d="M1168 168 h60 v18 h-60 z"/><path d="M1202 182 h60 v18 h-60 z"/></g>
+    <g transform="translate(48,54) scale(1.0)">
+      <rect width="112" height="112" rx="26" fill="#1c0509"/>
+      <rect x="2" y="2" width="108" height="108" rx="24" fill="none" stroke="#f43f5e" stroke-width="2" opacity=".35"/>
+      <rect x="24" y="30" width="64" height="12" rx="6" fill="#f43f5e"/><rect x="24" y="50" width="46" height="12" rx="6" fill="#f43f5e" opacity=".7"/><rect x="24" y="70" width="56" height="12" rx="6" fill="#f43f5e" opacity=".45"/>
+    </g>
+    <text x="196" y="112" fill="#ffffff" font-size="66" font-weight="700" font-family="Menlo, Monaco, Consolas, monospace">thrombin</text>
+    <text x="200" y="158" fill="#fecdd3" font-size="22" font-family="-apple-system, Helvetica, Arial, sans-serif">Read LEB128, list wasm sections, gate the budget.</text>
+    <text x="200" y="190" fill="#f43f5e" font-size="13" font-family="Menlo, Monaco, Consolas, monospace" letter-spacing="2">BLOOD 0.0.26 · MIT · v0.1.0</text>
+  </g>
+</svg>

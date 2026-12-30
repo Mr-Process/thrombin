@@ -1,0 +1,73 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_wasmsize
+
+/// Read an unsigned LEB128 value at `off`; returns the value and the new offset.
+fn leb_u32(bytes: [u8], off: u64) -> (u64, u64) {
+    let result: u64 = 0
+    let shift: u64 = 0
+    let i = off
+    while i < bytes.len() {
+        let b = bytes[i].to_u64()
+        result |= (b & 0x7fu64) << shift
+        i += 1u64
+        if (b & 0x80u64) == 0u64 { break }
+        shift += 7u64
+    }
+    (result, i)
+}
+
+/// Split a wasm module into (section id, byte length) pairs, skipping the 8-byte header.
+pub fn sections(bytes: [u8]) -> Vec<(u64, u64)> {
+    let out: Vec<(u64, u64)> = Vec.new()
+    if bytes.len() < 8u64 { return out }
+    let i: u64 = 8u64
+    while i < bytes.len() {
+        let id = bytes[i].to_u64()
+        let (size, next) = leb_u32(bytes, i + 1u64)
+        out.push((id, size))
+        i = next + size
+    }
+    out
+}
+
+/// True when the payload is over the byte budget.
+pub fn over_budget(total: u64, budget: u64) -> bool {
+    total > budget
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 1 {
+            std.sys.Stdio.write_out("usage: wasmsize MODULE.wasm [BUDGET_BYTES]\n")?
+            return
+        }
+        let bytes = std.sys.Fs.read(args[0]) ?? Vec.new<u8>()
+        let list = sections(bytes.view_of())
+        let budget = if args.len() >= 2 { std.num.parse_u64(args[1]) ?? 0u64 } else { 0u64 }
+        for pair in list {
+            std.sys.Stdio.write_out("section ${pair.0}: ${pair.1} B\n")?
+        }
+        std.sys.Stdio.write_out("total ${bytes.len()} B\n")?
+        if budget > 0u64 && over_budget(bytes.len(), budget) {
+            std.sys.Stdio.write_out("over budget (${budget} B)\n")?
+        }
+    }
+}
+
+test "two synthetic sections are counted" {
+    let wasm: Vec<u8> = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x01, 0x03, 0xaa, 0xbb, 0xcc, 0x00, 0x02, 0xdd, 0xee]
+    let list = sections(wasm.view_of())
+    assert list.len() == 2
+    assert list[0].0 == 1u64
+    assert list[0].1 == 3u64
+    assert list[1].0 == 0u64
+    assert list[1].1 == 2u64
+}
+
+test "the budget gate trips above the limit" {
+    assert over_budget(100u64, 99u64)
+    assert !over_budget(100u64, 100u64)
+}
